@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lenguaje, Reglas y Poder · Psicología Científica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sand: #F5F0E8;
+  --sand-dark: #EDE6D6;
+  --ink: #1A1612;
+  --ink-muted: #5C5248;
+  --ink-faint: #9B918A;
+  --cream: #FDFBF7;
+  --teal: #1A6B5A;
+  --teal-light: #E0F0EC;
+  --teal-mid: #2D9B82;
+  --amber: #B06A10;
+  --amber-light: #FFF0DC;
+  --red: #9B2020;
+  --red-light: #FDECEA;
+  --border: rgba(90,70,50,0.12);
+  --border-strong: rgba(90,70,50,0.25);
+  --r: 14px;
+  --r-sm: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--sand);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--cream);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.15rem;
+  color: var(--teal);
+  letter-spacing: -0.02em;
+}
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.student-pill {
+  background: var(--teal-light);
+  color: var(--teal);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+}
+
+.progress-track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.progress-pip {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  transition: background 0.3s;
+}
+.progress-pip.done { background: var(--teal-mid); }
+.progress-pip.active { background: var(--teal); box-shadow: 0 0 0 3px var(--teal-light); }
+
+/* ── MAIN LAYOUT ── */
+.layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 260px 1fr 300px;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  gap: 20px;
+  padding: 28px 24px;
+}
+
+/* ── LEFT PANEL: Personaje ── */
+.panel-character {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.character-card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 24px 20px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.character-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: center;
+  color: var(--ink);
+}
+
+.character-role {
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+.avatar-wrap {
+  width: 140px;
+  height: 180px;
+  position: relative;
+}
+
+#pat-svg {
+  width: 100%;
+  height: 100%;
+  animation: breathe 5s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.emotion-label {
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+  font-style: italic;
+  transition: all 0.3s;
+}
+
+.score-block {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px 20px;
+  width: 100%;
+}
+
+.score-block h4 {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  margin-bottom: 10px;
+}
+
+.score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 0.85rem;
+}
+
+.score-num {
+  font-weight: 600;
+  color: var(--teal);
+}
+
+.case-badge {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 14px 16px;
+  width: 100%;
+  font-size: 0.82rem;
+}
+
+.case-badge .case-num {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  margin-bottom: 4px;
+}
+
+.case-badge .case-title {
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+/* ── CENTER PANEL: Chat + Quiz ── */
+.panel-center {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.speech-bubble {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  border-bottom-left-radius: 4px;
+  padding: 22px 26px;
+  position: relative;
+  animation: fadeUp 0.5s ease;
+}
+
+.speech-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.speech-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--teal-mid);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.speech-text {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--ink);
+  font-style: italic;
+}
+
+.question-card {
+  background: var(--ink);
+  border-radius: var(--r);
+  padding: 20px 24px;
+  animation: fadeUp 0.5s ease 0.1s both;
+}
+
+.question-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 8px;
+}
+
+.question-text {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fff;
+  line-height: 1.5;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  animation: fadeUp 0.5s ease 0.2s both;
+}
+
+.opt-btn {
+  background: var(--cream);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  padding: 14px 16px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: left;
+  line-height: 1.4;
+  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.opt-btn::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.opt-btn:hover:not(:disabled) {
+  border-color: var(--teal-mid);
+  background: var(--teal-light);
+  transform: translateY(-1px);
+}
+
+.opt-btn.correct {
+  background: #E6F6F0;
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.opt-btn.correct::before {
+  background: var(--teal);
+  border-color: var(--teal);
+}
+
+.opt-btn.wrong {
+  background: var(--red-light);
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.opt-btn.wrong::before {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.opt-btn:disabled { cursor: default; transform: none; }
+
+/* Feedback bar */
+.feedback-bar {
+  border-radius: var(--r-sm);
+  padding: 14px 18px;
+  display: none;
+  align-items: flex-start;
+  gap: 12px;
+  animation: fadeUp 0.3s ease;
+}
+
+.feedback-bar.show { display: flex; }
+.feedback-bar.ok { background: #E6F6F0; border-left: 3px solid var(--teal); }
+.feedback-bar.err { background: var(--red-light); border-left: 3px solid var(--red); }
+
+.feedback-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.feedback-body {}
+.feedback-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 3px; }
+.feedback-bar.ok .feedback-title { color: var(--teal); }
+.feedback-bar.err .feedback-title { color: var(--red); }
+.feedback-sub { font-size: 0.83rem; color: var(--ink-muted); line-height: 1.5; }
+
+.next-btn {
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  border-radius: var(--r-sm);
+  padding: 15px 24px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.01em;
+}
+
+.next-btn:hover { background: #145748; transform: translateY(-1px); }
+.next-btn.show { display: flex; }
+.next-btn svg { width: 18px; height: 18px; }
+
+/* ── RIGHT PANEL: Glosario ── */
+.panel-ref {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ref-card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px;
+  flex-shrink: 0;
+}
+
+.ref-card h4 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  margin-bottom: 10px;
+}
+
+.concept-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem;
+  color: var(--teal);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.concept-empty {
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.ref-text {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.mini-map {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 18px 20px;
+}
+
+.mini-map h4 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  margin-bottom: 12px;
+}
+
+.concept-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+  margin: 3px;
+  transition: all 0.2s;
+}
+
+.concept-chip.active {
+  background: var(--teal-light);
+  border-color: var(--teal-mid);
+  color: var(--teal);
+}
+
+.concept-chip.seen {
+  background: var(--sand-dark);
+  border-color: var(--border-strong);
+  color: var(--ink-muted);
+}
+
+.tip-card {
+  background: var(--amber-light);
+  border: 1px solid rgba(176,106,16,0.2);
+  border-radius: var(--r);
+  padding: 16px 18px;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--amber);
+  display: none;
+}
+
+.tip-card.show { display: block; }
+.tip-card strong { font-weight: 600; display: block; margin-bottom: 4px; }
+
+/* ── FINISH SCREEN ── */
+.finish-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26,22,18,0.7);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+}
+
+.finish-overlay.show { display: flex; }
+
+.finish-card {
+  background: var(--cream);
+  border-radius: 20px;
+  padding: 44px 48px;
+  max-width: 480px;
+  width: 90%;
+  text-align: center;
+  animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+@keyframes popIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.finish-emoji { font-size: 3rem; margin-bottom: 12px; }
+
+.finish-card h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.finish-card p {
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.finish-score {
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--teal);
+  margin: 16px 0;
+}
+
+.finish-score span { font-size: 1rem; color: var(--ink-faint); }
+
+.restart-btn {
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  border-radius: var(--r-sm);
+  padding: 14px 28px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.15s;
+}
+
+.restart-btn:hover { background: #145748; }
+
+/* ── ANIMACIONES ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; padding: 16px; gap: 14px; }
+  .panel-character { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .character-card { max-width: 200px; }
+  .score-block, .case-badge { max-width: 200px; flex: 1; }
+  .options-grid { grid-template-columns: 1fr; }
+  .panel-ref { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">Lenguaje, Reglas y Poder · Biglan, Hayes, Skinner</div>
+  <div class="header-meta">
+    <div class="progress-track" id="progressTrack"></div>
+    <div class="student-pill" id="studentPill">Cargando…</div>
+  </div>
+</header>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- LEFT: Personaje -->
+  <aside class="panel-character">
+    <div class="character-card">
+      <div class="avatar-wrap">
+        <svg id="pat-svg" viewBox="0 0 160 220">
+          <rect x="40" y="130" width="80" height="80" rx="30" fill="#3D5A50"/>
+          <rect x="68" y="115" width="24" height="20" fill="#C8956A"/>
+          <circle cx="80" cy="90" r="40" fill="#D4A373"/>
+          <path d="M40 90 Q80 38 120 90 Q120 55 80 45 Q40 55 40 90Z" fill="#3E2723"/>
+          <g id="eyes-group">
+            <circle cx="65" cy="92" r="4.5" fill="#2D1B0E"/>
+            <circle cx="95" cy="92" r="4.5" fill="#2D1B0E"/>
+            <circle cx="63.5" cy="90.5" r="1.5" fill="rgba(255,255,255,0.7)"/>
+            <circle cx="93.5" cy="90.5" r="1.5" fill="rgba(255,255,255,0.7)"/>
+          </g>
+          <g id="brows-group">
+            <path d="M58 82 Q65 79 72 82" stroke="#3E2723" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M88 82 Q95 79 102 82" stroke="#3E2723" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+          <path id="mouth-path" d="M68 108 Q80 116 92 108" stroke="#7D4E37" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="58" cy="190" rx="14" ry="10" fill="#C8956A"/>
+          <ellipse cx="102" cy="190" rx="14" ry="10" fill="#C8956A"/>
+        </svg>
+      </div>
+      <div class="character-name">Consultante</div>
+      <div class="emotion-label" id="emotionLabel">tranquilo/a</div>
+    </div>
+
+    <div class="score-block">
+      <h4>Sesión actual</h4>
+      <div class="score-row"><span>Correctas</span><span class="score-num" id="scoreCorrect">0</span></div>
+      <div class="score-row"><span>Errores</span><span class="score-num" style="color:var(--red)" id="scoreWrong">0</span></div>
+      <div class="score-row"><span>Precisión</span><span class="score-num" id="scorePct">—</span></div>
+    </div>
+
+    <div class="case-badge">
+      <div class="case-num" id="caseNum">Caso 1</div>
+      <div class="case-title" id="caseTitle">Cargando…</div>
+    </div>
+  </aside>
+
+  <!-- CENTER: Diálogo + Preguntas -->
+  <main class="panel-center">
+
+    <div class="speech-bubble">
+      <div class="speech-label">
+        <span class="speech-dot"></span>
+        El consultante dice
+      </div>
+      <div class="speech-text" id="speechText">…</div>
+    </div>
+
+    <div class="question-card">
+      <div class="question-label">Pregunta de análisis conductual</div>
+      <div class="question-text" id="questionText">…</div>
+    </div>
+
+    <div class="options-grid" id="optionsGrid"></div>
+
+    <div class="feedback-bar" id="feedbackBar">
+      <div class="feedback-icon" id="feedbackIcon"></div>
+      <div class="feedback-body">
+        <div class="feedback-title" id="feedbackTitle"></div>
+        <div class="feedback-sub" id="feedbackSub"></div>
+      </div>
+    </div>
+
+    <button class="next-btn" id="nextBtn">
+      <span>Continuar sesión</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </button>
+
+  </main>
+
+  <!-- RIGHT: Referencias -->
+  <aside class="panel-ref">
+
+    <div class="ref-card">
+      <h4>Concepto identificado</h4>
+      <div class="concept-name" id="conceptName"><span class="concept-empty">Responde para revelar</span></div>
+    </div>
+
+    <div class="ref-card">
+      <h4>Pista · Número de página</h4>
+      <p class="ref-text" id="refText" style="color:var(--ink-faint);font-style:italic">La referencia aparece al responder.</p>
+    </div>
+
+    <div class="mini-map">
+      <h4>Mapa de conceptos</h4>
+      <div id="conceptMap"></div>
+    </div>
+
+    <div class="tip-card" id="tipCard">
+      <strong>💡 Para recordar</strong>
+      <span id="tipText"></span>
+    </div>
+
+  </aside>
+
+</div>
+
+<!-- FINISH OVERLAY -->
+<div class="finish-overlay" id="finishOverlay">
+  <div class="finish-card">
+    <div class="finish-emoji">📘</div>
+    <h2>Sesión completada</h2>
+    <p id="finishMsg">Has repasado los conceptos fundamentales sobre lenguaje, reglas y poder.</p>
+    <div class="finish-score" id="finishScore">0 <span>/ 0 correctas</span></div>
+    <button class="restart-btn" onclick="restartSession()">Iniciar nueva sesión</button>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ────── DATOS (Basados en Lenguaje, reglas y poder) ────── */
+const CASES = [
+  {
+    title: "El empleado que no descansa",
+    fragments: [
+      {
+        text: "Trabajo horas extra sin pago y evito tomar descansos. Si no trabajo más que los demás, siento que me van a despedir. Pero nunca he visto que despidan a alguien por tomarse su descanso legal.",
+        question: "¿Qué tipo de seguimiento de reglas predomina aquí: la conducta se mantiene principalmente por consecuencias sociales (aprobación/desaprobación) más que por verificación directa?",
+        options: ["Tracking flexible", "Pliance (seguimiento por control social)", "Contingencia directa", "Marco deíctico"],
+        correct: "Pliance (seguimiento por control social)",
+        ref: "p. 8-9",
+        concept: "Pliance",
+        emotion: "anxious",
+        tip: "El pliance excesivo genera insensibilidad a las contingencias reales."
+      },
+      {
+        text: "He notado que cuando me quedo hasta tarde, mi jefe ni siquiera se entera. Pero la sola idea de salir a mi hora me genera una ansiedad enorme, como si estuviera haciendo algo mal.",
+        question: "¿Qué fenómeno explica que la regla 'debo trabajar más que los demás' persista aunque las contingencias reales no la confirmen?",
+        options: ["Reforzamiento positivo", "Insensibilidad a contingencias", "Generalización operante", "Coaducción"],
+        correct: "Insensibilidad a contingencias",
+        ref: "p. 23-24",
+        concept: "Insensibilidad",
+        emotion: "sad",
+        tip: "Las reglas pueden volverse insensibles a los cambios del ambiente."
+      }
+    ]
+  },
+  {
+    title: "La ejecutiva y la regla del éxito",
+    fragments: [
+      {
+        text: "Si bajo el ritmo, me voy a quedar atrás. Quedarse atrás es fracasar. Fracasar es ser una inútil. Y ser inútil significa que no merezco nada bueno.",
+        question: "Desde la Teoría del Marco Relacional (RFT), esta cadena de pensamientos ilustra:",
+        options: ["Una contingencia de tres términos", "Una red relacional que transforma funciones", "Un tacto puro", "Una macrocontingencia"],
+        correct: "Una red relacional que transforma funciones",
+        ref: "p. 18-19",
+        concept: "RFT / transformación",
+        emotion: "anxious",
+        tip: "Las funciones aversivas se transfieren a través de relaciones arbitrarias."
+      },
+      {
+        text: "Cuando intento descansar, mi mente me dice 'eres una vaga'. Sé que es solo un pensamiento, pero me lo creo tanto que no puedo relajarme.",
+        question: "En ACT, ¿cómo se denomina el proceso por el cual las verbalizaciones dominan la conducta por encima de la experiencia directa?",
+        options: ["Evitación experiencial", "Fusión cognitiva", "Desesperanza creativa", "Aceptación"],
+        correct: "Fusión cognitiva",
+        ref: "p. 24",
+        concept: "Fusión cognitiva",
+        emotion: "sad",
+        tip: "La fusión es cuando las palabras se toman literalmente y controlan la acción."
+      }
+    ]
+  },
+  {
+    title: "El poder en la consulta médica",
+    fragments: [
+      {
+        text: "El psiquiatra me dijo que debía tomar esta medicación de por vida. No me explicó alternativas. Siento que si no obedezco, me internarán. Pero los efectos secundarios son terribles.",
+        question: "¿Qué mecanismo de poder ilustra mejor esta situación, donde el profesional controla reforzadores (alta, certificados) y castigos (internación)?",
+        options: ["Pliance benigno", "Control diferencial sobre contingencias", "Tracking cooperativo", "Marco de jerarquía natural"],
+        correct: "Control diferencial sobre contingencias",
+        ref: "p. 13-14",
+        concept: "Poder",
+        emotion: "anxious",
+        tip: "El poder se traduce en control sobre reglas y consecuencias."
+      },
+      {
+        text: "Ahora estoy en un grupo de pacientes que cuestionan las órdenes médicas y comparten información sobre alternativas. Me siento menos solo y con más herramientas.",
+        question: "¿Qué estrategia de resistencia al poder describe el texto, desde la psicología científica?",
+        options: ["Desobediencia aleatoria", "Creación de una comunidad verbal alternativa", "Reforzamiento negativo", "Extinción operante"],
+        correct: "Creación de una comunidad verbal alternativa",
+        ref: "p. 15",
+        concept: "Resistencia",
+        emotion: "neutral",
+        tip: "Las comunidades verbales alternativas enseñan nuevos marcos relacionales."
+      }
+    ]
+  },
+  {
+    title: "La comunidad que normaliza el agotamiento",
+    fragments: [
+      {
+        text: "En mi empresa, todos trabajan hasta tarde. Los que se van a su hora son mal vistos. El producto final es bueno, pero la rotación es altísima y la gente se enferma.",
+        question: "¿Qué concepto de Biglan describe esta práctica cultural entrelazada (conductas coordinadas de jefes y empleados) que produce consecuencias para el grupo?",
+        options: ["Macrocontingencia", "Metacontingencia", "Operante cultural", "Reforzamiento vicario"],
+        correct: "Metacontingencia",
+        ref: "p. 21-22",
+        concept: "Metacontingencia",
+        emotion: "anxious",
+        tip: "Las metacontingencias seleccionan prácticas culturales completas."
+      },
+      {
+        text: "Para cambiar esto, la dirección empezó a medir la productividad real (entregas) en lugar de horas presencia, y ató los bonos de los jefes a la retención del equipo.",
+        question: "¿Qué tipo de intervención describe el texto, dirigida a modificar las consecuencias que mantienen una práctica cultural?",
+        options: ["Terapia individual", "Rediseño de metacontingencias", "Campaña de concientización", "Castigo de conductas"],
+        correct: "Rediseño de metacontingencias",
+        ref: "p. 28-29",
+        concept: "Intervención cultural",
+        emotion: "neutral",
+        tip: "Cambiar el producto cultural medido cambia la práctica."
+      }
+    ]
+  }
+];
+
+/* ────── ESTADO ────── */
+let studentName = localStorage.getItem('lr_student') || '';
+if (!studentName) {
+  studentName = prompt('Analista en formación, ¿cuál es tu nombre?') || 'Analista';
+  localStorage.setItem('lr_student', studentName);
+}
+
+let caseIdx = 0, fragIdx = 0;
+let correct = 0, wrong = 0;
+let answered = false;
+const seenConcepts = new Set();
+
+const totalFrags = CASES.reduce((s, c) => s + c.fragments.length, 0);
+
+/* ────── DOM ────── */
+const $ = id => document.getElementById(id);
+const speechText = $('speechText');
+const questionText = $('questionText');
+const optionsGrid = $('optionsGrid');
+const feedbackBar = $('feedbackBar');
+const feedbackIcon = $('feedbackIcon');
+const feedbackTitle = $('feedbackTitle');
+const feedbackSub = $('feedbackSub');
+const nextBtn = $('nextBtn');
+const conceptName = $('conceptName');
+const refText = $('refText');
+const conceptMap = $('conceptMap');
+const emotionLabel = $('emotionLabel');
+const scoreCorrect = $('scoreCorrect');
+const scoreWrong = $('scoreWrong');
+const scorePct = $('scorePct');
+const caseNum = $('caseNum');
+const caseTitle = $('caseTitle');
+const tipCard = $('tipCard');
+const tipText = $('tipText');
+const progressTrack = $('progressTrack');
+const mouth = $('mouth-path');
+const brows = $('brows-group');
+
+$('studentPill').textContent = studentName.split(' ')[0];
+
+/* ────── EMOCIONES ────── */
+const EMOTIONS = {
+  sad: {
+    mouth: 'M68 112 Q80 105 92 112',
+    brow: ['M58 79 Q65 83 72 79', 'M88 79 Q95 83 102 79'],
+    label: 'angustiado/a'
+  },
+  anxious: {
+    mouth: 'M70 110 L90 110',
+    brow: ['M58 80 Q65 82 72 80', 'M88 80 Q95 82 102 80'],
+    label: 'preocupado/a'
+  },
+  neutral: {
+    mouth: 'M68 108 Q80 116 92 108',
+    brow: ['M58 82 Q65 79 72 82', 'M88 82 Q95 79 102 82'],
+    label: 'tranquilo/a'
+  }
+};
+
+function setEmotion(key) {
+  const e = EMOTIONS[key] || EMOTIONS.neutral;
+  mouth.setAttribute('d', e.mouth);
+  brows.children[0].setAttribute('d', e.brow[0]);
+  brows.children[1].setAttribute('d', e.brow[1]);
+  emotionLabel.textContent = e.label;
+}
+
+/* ────── PROGRESO ────── */
+function buildProgress() {
+  progressTrack.innerHTML = '';
+  let count = 0;
+  CASES.forEach((c, ci) => c.fragments.forEach((_, fi) => {
+    const pip = document.createElement('div');
+    pip.className = 'progress-pip';
+    if (ci < caseIdx || (ci === caseIdx && fi < fragIdx)) pip.classList.add('done');
+    if (ci === caseIdx && fi === fragIdx) pip.classList.add('active');
+    progressTrack.appendChild(pip);
+  }));
+}
+
+/* ────── MAPA DE CONCEPTOS ────── */
+const ALL_CONCEPTS = ['Pliance','Tracking','Insensibilidad','RFT','Fusión cognitiva','Poder','Metacontingencia','Intervención cultural'];
+
+function buildConceptMap(active) {
+  conceptMap.innerHTML = '';
+  ALL_CONCEPTS.forEach(c => {
+    const chip = document.createElement('span');
+    chip.className = 'concept-chip' + (c === active ? ' active' : seenConcepts.has(c) ? ' seen' : '');
+    chip.textContent = c;
+    conceptMap.appendChild(chip);
+  });
+}
+
+/* ────── CARGAR FRAGMENTO ────── */
+function loadFrag() {
+  const cas = CASES[caseIdx];
+  const fr = cas.fragments[fragIdx];
+
+  caseNum.textContent = `Caso ${caseIdx + 1} · ${fragIdx + 1}/${cas.fragments.length}`;
+  caseTitle.textContent = cas.title;
+
+  speechText.textContent = `"${fr.text}"`;
+  questionText.textContent = fr.question;
+
+  feedbackBar.className = 'feedback-bar';
+  nextBtn.className = 'next-btn';
+  conceptName.innerHTML = '<span class="concept-empty">Responde para revelar</span>';
+  refText.textContent = 'La referencia aparecerá aquí (número de página).';
+  tipCard.className = 'tip-card';
+
+  setEmotion(fr.emotion);
+  buildProgress();
+  buildConceptMap(null);
+  answered = false;
+
+  const opts = [...fr.options].sort(() => Math.random() - 0.5);
+  optionsGrid.innerHTML = '';
+  opts.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => handleAnswer(opt, fr, btn));
+    optionsGrid.appendChild(btn);
+  });
+}
+
+/* ────── RESPUESTA ────── */
+function handleAnswer(selected, fr, clickedBtn) {
+  if (answered) return;
+  answered = true;
+
+  const isOk = selected === fr.correct;
+  if (isOk) correct++; else wrong++;
+
+  optionsGrid.querySelectorAll('.opt-btn').forEach(b => {
+    b.disabled = true;
+    if (b.textContent === fr.correct) b.classList.add('correct');
+    else if (b.textContent === selected && !isOk) b.classList.add('wrong');
+  });
+
+  feedbackBar.className = 'feedback-bar show ' + (isOk ? 'ok' : 'err');
+  feedbackIcon.textContent = isOk ? '✓' : '✗';
+  feedbackTitle.textContent = isOk ? '¡Correcto!' : `El concepto era: ${fr.correct}`;
+  feedbackSub.textContent = `📖 ${fr.ref} · ${fr.tip || ''}`;
+
+  conceptName.textContent = fr.correct;
+  refText.textContent = `Consulta la página ${fr.ref} del documento.`;
+  seenConcepts.add(fr.concept);
+  buildConceptMap(fr.concept);
+
+  if (fr.tip) {
+    tipText.textContent = fr.tip;
+    tipCard.className = 'tip-card show';
+  }
+
+  if (!isOk) setEmotion('sad');
+
+  updateScore();
+  nextBtn.className = 'next-btn show';
+}
+
+function updateScore() {
+  scoreCorrect.textContent = correct;
+  scoreWrong.textContent = wrong;
+  const total = correct + wrong;
+  scorePct.textContent = total ? Math.round(correct / total * 100) + '%' : '—';
+}
+
+/* ────── SIGUIENTE ────── */
+nextBtn.addEventListener('click', () => {
+  const cas = CASES[caseIdx];
+  if (fragIdx < cas.fragments.length - 1) {
+    fragIdx++;
+  } else if (caseIdx < CASES.length - 1) {
+    caseIdx++;
+    fragIdx = 0;
+  } else {
+    showFinish();
+    return;
+  }
+  loadFrag();
+});
+
+/* ────── FINALIZAR ────── */
+function showFinish() {
+  const total = correct + wrong;
+  const pct = total ? Math.round(correct / total * 100) : 0;
+  $('finishScore').innerHTML = `${correct} <span>/ ${totalFrags} correctas · ${pct}% precisión</span>`;
+  let msg = 'Has completado el análisis de los casos sobre lenguaje, reglas y poder.';
+  if (pct === 100) msg = '¡Excelente! Dominas los conceptos de pliance, RFT y metacontingencias.';
+  else if (pct >= 75) msg = 'Muy buen trabajo. Revisa las páginas indicadas para afinar los detalles.';
+  else msg = 'Te recomendamos repasar el documento, especialmente las páginas sugeridas en cada caso.';
+  $('finishMsg').textContent = msg;
+  $('finishOverlay').className = 'finish-overlay show';
+}
+
+window.restartSession = function() {
+  caseIdx = 0; fragIdx = 0;
+  correct = 0; wrong = 0;
+  seenConcepts.clear();
+  $('finishOverlay').className = 'finish-overlay';
+  updateScore();
+  loadFrag();
+};
+
+/* ────── INIT ────── */
+loadFrag();
+
+})();
+</script>
+</body>
+</html>
